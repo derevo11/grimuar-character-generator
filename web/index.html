@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b26">
+  <meta name="description" content="Гримуар 2.1 — генератор и архив персонажей для фэнтезийной RPG.">
+  <title>Гримуар 2.1 · Мастерская героев</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="generator.js"></script>
+  <script defer src="portraits.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#generator" aria-label="Гримуар — генератор">
+        <span><span class="brand-name">ГРИМУАР</span><span class="brand-caption">Мастерская героев&nbsp; / &nbsp;Фэнтезийная RPG</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="button button-download" href="downloads/Grimuar.exe" download="Grimuar.exe">Windows 2.1 ↓</a>
+        <button id="help-button" class="button button-quiet" type="button">Справка (F1)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="navigation" aria-label="Разделы">
+      <a class="nav-link" href="#generator" id="nav-generator" aria-current="page">Создание героя</a>
+      <a class="nav-link" href="#archive" id="nav-archive">Архив персонажей <span id="archive-count" class="count">0</span></a>
+    </nav>
+    <section id="generator-page" aria-labelledby="nav-generator">
+      <div class="workshop">
+        <aside class="controls">
+          <form id="generator-form">
+            <div class="field">
+              <label for="race">Раса</label>
+              <select id="race" name="race"></select>
+            </div>
+            <div class="field">
+              <label for="class">Класс</label>
+              <select id="class" name="class"></select>
+            </div>
+            <div class="field">
+              <label for="level">Уровень</label>
+              <select id="level" name="level"></select>
+            </div>
+            <div class="field">
+              <label for="seed">Зерно (необязательно)</label>
+              <input id="seed" name="seed" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="4301" placeholder="Например, 42" aria-describedby="seed-hint">
+            </div>
+            <p id="seed-hint" class="visually-hidden">Одинаковое зерно и параметры дадут одного и того же героя.</p>
+            <button type="submit" class="button button-primary generate-button">Сгенерировать</button>
+          </form>
+          <div class="control-actions">
+            <button id="save-button" class="button button-secondary" type="button">Сохранить в архив</button>
+            <button id="export-button" class="button button-secondary" type="button">Экспорт JSON</button>
+          </div>
+        </aside>
+
+        <article class="hero-sheet" id="hero-sheet" aria-labelledby="hero-name">
+          <div class="hero-overview">
+            <div id="hero-portrait" class="portrait" role="img" aria-label="Портрет героя"></div>
+            <div class="hero-identity">
+              <h1 id="hero-name"></h1>
+              <div class="hero-meta"><span id="hero-race"></span><span aria-hidden="true">/</span><span id="hero-class"></span><span aria-hidden="true">/</span><span id="hero-level"></span></div>
+              <div id="hero-seed" class="hero-seed"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="stats-grid" aria-label="Характеристики"></div>
+          <section class="details-panel" aria-label="Сведения о персонаже">
+            <div class="vitals">
+              <span>Здоровье: <strong id="hero-hp">—</strong></span>
+              <span>Скорость: <strong id="hero-speed">—</strong> фт.</span>
+            </div>
+            <dl class="identity-detail">
+              <div><dt>Мировоззрение:</dt><dd id="hero-alignment"></dd></div>
+              <div><dt>Предыстория:</dt><dd id="hero-background"></dd></div>
+            </dl>
+            <h2 id="gear-heading">Снаряжение:</h2>
+            <ul id="hero-gear" class="gear-list"></ul>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section id="archive-page" aria-labelledby="nav-archive" hidden>
+      <div class="section-heading">
+        <a href="#generator" class="button button-secondary">Создать героя</a>
+      </div>
+      <div id="archive-empty" class="panel empty-state">
+        <h2>Архив пока пуст</h2>
+        <p>Сгенерируйте персонажа и сохраните его в архив.</p>
+        <a href="#generator" class="button button-secondary">К генератору</a>
+      </div>
+      <div id="archive-list" class="archive-grid"></div>
+    </section>
+    <p id="status" class="status-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">Справка</h2><button class="icon-button" id="close-help" type="button" aria-label="Закрыть справку">×</button></div>
+    <div class="dialog-body">
+      <ol class="help-list">
+        <li>Выберите расу, класс и уровень 1–20 или вариант «Случайно».</li>
+        <li>Укажите целочисленное зерно, если хотите воспроизвести результат. При пустом поле используется новое случайное зерно, указанное в карточке.</li>
+        <li>Нажмите «Сгенерировать». Лучшие суммы 4d6 с отбрасыванием минимального кубика назначаются по приоритету класса, затем применяются бонусы расы.</li>
+        <li>Откройте архив для просмотра или удаления сохранённых героев. Каждое сохранение создаёт отдельную запись в браузере.</li>
+        <li>Экспорт JSON сохраняет персонажа в том же формате, что и настольная версия. Windows-приложение доступно по ссылке в меню.</li>
+      </ol>
+      <p class="field-hint">Архив хранится локально. Очистка данных сайта или смена браузера может удалить доступ к этим записям. Для резервного хранения используйте экспорт JSON. Справку также открывает F1.</p>
+    </div>
+    <button id="understood-help" class="button button-primary" type="button">Понятно</button>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-heading"><h2 id="delete-title">Удалить героя?</h2></div>
+    <p id="delete-description"></p>
+    <div class="dialog-actions">
+      <button id="cancel-delete" class="button button-secondary" type="button">Отмена</button>
+      <button id="confirm-delete" class="button button-danger" type="button">Удалить</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,17 @@
+digraph DB {
+    graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.45, ranksep=.8,
+        labelloc=b, label="Версия схемы 1 (PRAGMA user_version)\nNN = NOT NULL; числовые CHECK включают typeof(поле) = 'integer'\nFK: ON UPDATE NO ACTION; ON DELETE указан на связи", fontname="Arial", fontsize=11];
+    node [shape=record, style=filled, fillcolor="#f0f3f8", fontname="Arial", fontsize=11];
+    edge [fontname="Arial", fontsize=10];
+    races [label="{races|PK id : INTEGER\lname : TEXT NN UNIQUE\lspeed : INTEGER NN CHECK положительное\l}"];
+    classes [label="{classes|PK id : INTEGER\lname : TEXT NN UNIQUE\lhit_die : INTEGER NN CHECK положительное\l}"];
+    characters [fillcolor="#e3d4b8", label="{characters|PK id : INTEGER\lname : TEXT NN CHECK непустое\lFK race_id : INTEGER NN INDEX\lFK class_id : INTEGER NN INDEX\llevel : INTEGER NN CHECK 1..20\lalignment : TEXT NN\lbackground : TEXT NN\lhp : INTEGER NN CHECK положительное\lcreated_at : TEXT NN DEFAULT CURRENT_TIMESTAMP\l}"];
+    stats [label="{stats|PK, FK character_id : INTEGER\lstrength : INTEGER NN CHECK 3..20\ldexterity : INTEGER NN CHECK 3..20\lconstitution : INTEGER NN CHECK 3..20\lintelligence : INTEGER NN CHECK 3..20\lwisdom : INTEGER NN CHECK 3..20\lcharisma : INTEGER NN CHECK 3..20\l}"];
+    items [label="{items|PK id : INTEGER\lname : TEXT NN UNIQUE\l}"];
+    inventory [label="{inventory|PK, FK character_id : INTEGER NN\lPK, FK item_id : INTEGER NN INDEX\lсоставной PK (character_id, item_id)\l}"];
+    races -> characters [label="1 : 0..N\nNO ACTION"];
+    classes -> characters [label="1 : 0..N\nNO ACTION"];
+    characters -> stats [label="1 : 0..1\nCASCADE"];
+    characters -> inventory [label="1 : 0..N\nCASCADE"];
+    items -> inventory [label="1 : 0..N\nNO ACTION"];
+}

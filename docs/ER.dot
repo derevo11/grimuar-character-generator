@@ -1,0 +1,16 @@
+digraph ER {
+    graph [rankdir=LR, bgcolor="white", pad=.25, nodesep=.45, ranksep=.9];
+    node [shape=box, style="rounded,filled", fillcolor="#f0f3f8", fontname="Arial", fontsize=12];
+    edge [fontname="Arial", fontsize=10, dir=none];
+    R [label="Раса"];
+    C [label="Класс"];
+    H [label="Персонаж", fillcolor="#e3d4b8"];
+    S [label="Характеристики"];
+    I [label="Предмет"];
+    V [label="Инвентарь"];
+    R -> H [label="1 : 0..N"];
+    C -> H [label="1 : 0..N"];
+    H -> S [label="1 : 0..1\n(при сохранении — 1 : 1)"];
+    H -> V [label="1 : 0..N"];
+    I -> V [label="1 : 0..N"];
+}

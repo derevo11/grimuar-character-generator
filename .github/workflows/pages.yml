@@ -1,0 +1,60 @@
+name: Публикация браузерной версии
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Подготовка сайта
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получение файлов репозитория
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Настройка GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Подготовка статических файлов веб-версии
+        shell: bash
+        run: |
+          site="$RUNNER_TEMP/grimuar-site"
+          mkdir -p "$site/assets" "$site/downloads"
+          cp web/index.html web/style.css web/generator.js web/portraits.js web/app.js "$site/"
+          cp web/assets/favicon.svg web/assets/select-arrow.svg "$site/assets/"
+          cp web/downloads/Grimuar.exe "$site/downloads/"
+          test -s "$site/downloads/Grimuar.exe"
+          test "$(head -c 2 "$site/downloads/Grimuar.exe")" = "MZ"
+          sha256sum "$site/downloads/Grimuar.exe"
+
+      - name: Загрузка артефакта сайта
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/grimuar-site
+
+  deploy:
+    name: Размещение на GitHub Pages
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Публикация сайта
+        id: deployment
+        uses: actions/deploy-pages@v5

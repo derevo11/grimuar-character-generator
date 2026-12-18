@@ -1,0 +1,46 @@
+Актуальные испытания «Гримуар 2.1», 17.12.2026.
+Windows 11, Python 3.14.11, SQLite 3.50.4, Tk 9.0.5.
+Команда: python -B -m unittest -v (PYTHONUTF8=1, фактически установленный python.exe).
+Результат итогового запуска перед пересборкой:
+
+test_catalog_sync_and_atomic_save (test_character.Tests.test_catalog_sync_and_atomic_save) ... ok
+test_cli_count (test_character.Tests.test_cli_count) ... ok
+test_cli_export_and_db_errors (test_character.Tests.test_cli_export_and_db_errors) ... ok
+test_cli_json (test_character.Tests.test_cli_json) ... ok
+test_combinations (test_character.Tests.test_combinations) ... ok
+test_database (test_character.Tests.test_database) ... ok
+test_export_atomic_failure (test_character.Tests.test_export_atomic_failure) ... ok
+test_export_protects_databases (test_character.Tests.test_export_protects_databases) ... ok
+test_gui_details_and_export (test_character.Tests.test_gui_details_and_export) ... ok
+test_invalid (test_character.Tests.test_invalid) ... ok
+test_inventory_constraints (test_character.Tests.test_inventory_constraints) ... ok
+test_migration (test_character.Tests.test_migration) ... ok
+test_migration_rollback (test_character.Tests.test_migration_rollback) ... ok
+test_schema_constraints_and_missing_stats (test_character.Tests.test_schema_constraints_and_missing_stats) ... ok
+test_seed (test_character.Tests.test_seed) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.086s
+
+OK
+
+Дополнительные проверки:
+600 сочетаний (5 рас × 6 классов × 20 уровней) — успешно.
+82 из 82 проб ограничений SQLite (NOT NULL, PK, UNIQUE, CHECK, FK, NO ACTION) — ожидаемый отказ.
+30 портретов и 30 полностью видимых карточек в окне 1050x760; при 890x700 15 без прокрутки, 15 с прокруткой, последняя строка доступна во всех случаях.
+F1 (событие клавиатуры), генерация, сохранение, чтение, экспорт, удаление и неверное зерно — успешно.
+CLI на копии проекта: 2 персонажа сохранены в БД и JSON, попытка экспорта в CHARACTERS.DB отклонена, база сохранена.
+Сборка Windows x64, запуск EXE с новой и прежней БД, старт через start.bat — успешно; все проверенные процессы завершились с кодом 0.
+
+Контрольный повтор после сборки: python -B -m unittest -v, без принудительного UTF-8. 15 тестов, 2.099 с, OK, код 0.
+Дополнительно: миграция WAL с сохранением подтверждённых изменений в базе и копии; отказ миграции неизвестного пользовательского столбца без изменения исходного файла.
+Поставляемая БД и резервная копия: integrity_check = ok, quick_check = ok, foreign_key_check = 0 нарушений.
+
+Контрольная проверка 18.12.2026 (Windows 11, Python 3.14.11):
+Команда: python -B -m unittest -v.
+Все 15 тестов успешно пройдены, пропусков нет.
+Ran 15 tests in 1.396s
+OK
+Код завершения: 0.
+БД и резервная копия: integrity_check = ok, quick_check = ok, foreign_key_check = 0 нарушений. Данные и контрольные суммы совпадают с результатами 17.12.2026.
+Содержимое EXE совпало с актуальными исходниками; повторная сборка не требовалась. PNG диаграмм совпали с результатом рендеринга DOT; все шесть документированных SQL-команд выполнены успешно.

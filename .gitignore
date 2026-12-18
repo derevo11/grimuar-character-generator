@@ -1,0 +1,60 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+legacy/
+_site/
+*.spec
+
+# Локальные базы, резервные копии и журналы SQLite.
+*.db
+*.db-*
+*.db.*
+*.sqlite*
+*.bak
+
+# Локальные выгрузки и данные пользователя.
+exports/
+export/
+user-data/
+archives/
+/*.json
+/*.txt
+/web/*.json
+/web/*.txt
+!/version_info.txt
+*.log
+*.tmp
+*.temp
+*.zip
+*.7z
+*.rar
+
+# В Git хранится только подготовленная сборка для скачивания с сайта.
+*.exe
+!/web/downloads/Grimuar.exe
+
+# Локальные настройки и секреты.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Исторические материалы прежних редакций.
+/docs/tests.txt
+/docs/tests_revision.txt
+/docs/benchmark.txt
+/docs/interface.png
+/docs/windows/
+/docs/Техническая_документация_версия_2.0.docx
